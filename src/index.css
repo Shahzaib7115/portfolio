@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+    /* Light Theme - Elegant & Sophisticated */
+    --bg-primary: #FAF8F5;
+    --bg-secondary: #F0EDE6;
+    --bg-tertiary: #E5E0D8;
+    --text-primary: #2C2416;
+    --text-secondary: #5C5445;
+    --text-tertiary: #8C8376;
+    --accent-primary: #B8860B;
+    --accent-secondary: #CD853F;
+    --accent-tertiary: #8B7355;
+    --accent-gradient: linear-gradient(135deg, #D4AF37 0%, #B8860B 50%, #8B6914 100%);
+    --accent-gradient-alt: linear-gradient(135deg, #CD853F 0%, #DEB887 100%);
+    --accent-gradient-vibrant: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);
+    --glass-bg: rgba(250, 248, 245, 0.85);
+    --glass-border: rgba(184, 134, 11, 0.15);
+    --shadow-sm: 0 2px 8px rgba(44, 36, 22, 0.06);
+    --shadow-md: 0 4px 16px rgba(44, 36, 22, 0.1);
+    --shadow-lg: 0 8px 32px rgba(44, 36, 22, 0.15);
+    --shadow-xl: 0 16px 48px rgba(44, 36, 22, 0.2);
+    --glow-primary: 0 0 30px rgba(184, 134, 11, 0.3);
+    --glow-secondary: 0 0 40px rgba(205, 133, 63, 0.4);
+
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    --spacing-2xl: 4rem;
+
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+    --radius-xl: 2rem;
+
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: 600ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+[data-theme="dark"] {
+    /* Dark Theme - Deep Jewel Tones & Luxury */
+    --bg-primary: #0D0D12;
+    --bg-secondary: #16161D;
+    --bg-tertiary: #1F1F28;
+    --text-primary: #F0EDE6;
+    --text-secondary: #B8B5AE;
+    --text-tertiary: #8C8982;
+    --accent-primary: #00D4AA;
+    --accent-secondary: #7C3AED;
+    --accent-tertiary: #F59E0B;
+    --accent-gradient: linear-gradient(135deg, #00D4AA 0%, #00A896 50%, #028090 100%);
+    --accent-gradient-alt: linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%);
+    --accent-gradient-vibrant: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 50%, #4ECDC4 100%);
+    --glass-bg: rgba(22, 22, 29, 0.85);
+    --glass-border: rgba(0, 212, 170, 0.15);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.7);
+    --glow-primary: 0 0 30px rgba(0, 212, 170, 0.4);
+    --glow-secondary: 0 0 40px rgba(124, 58, 237, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color var(--transition-base), color var(--transition-base);
+    overflow-x: hidden;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-xl), var(--glow-primary);
+    border-color: var(--accent-primary);
+}
+
+.btn {
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all var(--transition-base);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--accent-gradient);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-xl), var(--glow-primary);
+}
+
+.btn-secondary {
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    border: 2px solid var(--glass-border);
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+.section {
+    padding: var(--spacing-2xl) 0;
+}
+
+.gradient-text {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
